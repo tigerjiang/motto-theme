@@ -55,7 +55,7 @@
         "offer_banner": {
           "type": "custom_liquid",
           "settings": {
-            "custom_liquid": "<div class=\"product-offer-banner\">Save with Code BLACKFRIDAY20</div>"
+            "custom_liquid": "{%- assign v = product.selected_or_first_available_variant -%}{%- assign eligible = false -%}{%- for c in product.collections -%}{%- if c.handle == 'grills' or c.handle == 'ai-powered-ovens-fryers' -%}{%- assign eligible = true -%}{%- endif -%}{%- endfor -%}{%- assign off = v.price | times: 20 | divided_by: 100 -%}{%- if eligible and product.available and v.price >= 20000 -%}<div class=\"product-offer-banner\">Holiday Sale: {{ v.price | minus: off | money }} with Code HOLIDAY20 · Ends 12/24</div>{%- endif -%}"
           }
         },
         "buy_buttons": {
